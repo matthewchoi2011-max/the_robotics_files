@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  ros2_dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: development
+      args:
+        # Pass host machine's specific user IDs into the build stage
+        - USER_UID=${HOST_UID:-1000}
+        - USER_GID=${HOST_GID:-1000}
+    container_name: ros2_dev_container
+    network_mode: host
+    ipc: host
+    privileged: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - ./src:/home/developer/workspace_ws/src
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - $HOME/.Xauthority:/home/developer/.Xauthority:rw
+    stdin_open: true
+    tty: true

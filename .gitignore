@@ -1,0 +1,6 @@
+.env
+compose.override.yaml
+build/
+install/
+log/
+.vscode/

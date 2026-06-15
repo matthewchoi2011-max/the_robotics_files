@@ -1,0 +1,17 @@
+{
+    "name": "ROS 2 Workspace Container",
+    "dockerComposeFile": ["../compose.yaml"],
+    "service": "ros2_dev",
+    "workspaceFolder": "/home/developer/workspace_ws",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-iot.vscode-ros",
+                "ms-vscode.cpptools",
+                "ms-python.python",
+                "redhat.vscode-yaml"
+            ]
+        }
+    },
+    "remoteUser": "developer"
+}
